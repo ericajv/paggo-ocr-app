@@ -28,7 +28,7 @@ export interface UploadsResponse {
   uploads: Upload[]
 }
 
-export async function uploadInvoice(file: File): Promise<UploadResponse> {
+export async function uploadImage(file: File): Promise<UploadResponse> {
   const formData = new FormData()
   formData.append("file", file)
 

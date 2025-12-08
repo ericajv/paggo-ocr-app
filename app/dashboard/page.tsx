@@ -50,13 +50,13 @@ export default function DashboardPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Your Invoices</h1>
-          <p className="text-muted-foreground">View and manage all your uploaded invoices</p>
+          <h1 className="text-3xl font-bold mb-2">Your Uploads</h1>
+          <p className="text-muted-foreground">View and manage all your uploads</p>
         </div>
         <Button asChild>
           <Link href="/dashboard/upload">
             <UploadIcon className="h-4 w-4 mr-2" />
-            Upload Invoice
+            Upload File
           </Link>
         </Button>
       </div>
@@ -65,10 +65,10 @@ export default function DashboardPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <FileText className="h-12 w-12 text-muted-foreground mb-4" />
-            <p className="text-lg font-medium mb-2">No invoices yet</p>
-            <p className="text-sm text-muted-foreground mb-4">Upload your first invoice to get started</p>
+            <p className="text-lg font-medium mb-2">No uploads yet</p>
+            <p className="text-sm text-muted-foreground mb-4">Make your first upload to get started</p>
             <Button asChild>
-              <Link href="/dashboard/upload">Upload Invoice</Link>
+              <Link href="/dashboard/upload">Upload File</Link>
             </Button>
           </CardContent>
         </Card>
@@ -81,7 +81,7 @@ export default function DashboardPage() {
                   <FileText className="h-8 w-8 text-primary" />
                   <Badge className={getStatusColor(upload.status)}>{upload.status.replace(/_/g, " ")}</Badge>
                 </div>
-                <CardTitle className="text-lg mt-4">Invoice</CardTitle>
+                <CardTitle className="text-lg mt-4">Upload</CardTitle>
                 <CardDescription>
                   {new Date(upload.createdAt).toLocaleDateString("en-US", {
                     month: "short",
@@ -98,7 +98,7 @@ export default function DashboardPage() {
                   </div>
                 )}
                 <Button asChild className="w-full bg-transparent" variant="outline">
-                  <Link href={`/dashboard/invoice/${upload.id}`}>
+                  <Link href={`/dashboard/upload/${upload.id}`}>
                     <Eye className="h-4 w-4 mr-2" />
                     View Details
                   </Link>

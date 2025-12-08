@@ -36,13 +36,13 @@ export default function DashboardLayout({
             <div className="p-2 bg-primary/10 rounded-lg">
               <FileText className="h-5 w-5 text-primary" />
             </div>
-            <span className="text-xl font-bold">InvoiceOCR</span>
+            <span className="text-xl font-bold">OCR App</span>
           </Link>
           <nav className="flex items-center gap-4">
             <Button variant="ghost" asChild>
               <Link href="/dashboard">
                 <FileText className="h-4 w-4 mr-2" />
-                Invoices
+                Uploads
               </Link>
             </Button>
             <Button variant="ghost" asChild>
