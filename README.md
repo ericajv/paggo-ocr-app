@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# paggo-ocr-app
+
+A web application designed for uploading images or documents and extracting text using Optical Character Recognition (OCR). This project provides a straightforward and efficient way to convert image-based text into editable text directly from the browser.
+
+## Overview
+
+paggo-ocr-app is a Next.js and TypeScript web interface that enables users to upload images or PDF files and extract text automatically. The primary goal is to deliver a clean and accessible OCR experience with minimal setup.
+
+## Features
+
+- Upload of images and PDF files containing text  
+- Automatic text extraction through OCR  
+- Responsive and user-friendly interface  
+- Simple deployment to platforms such as Vercel or local environments  
+- Ready for integration with OCR engines such as Tesseract  
+
+## Tech Stack
+
+- Next.js  
+- React  
+- TypeScript  
+- CSS for layout and styling  
+- Optional OCR engine integration (e.g., Tesseract)
 
 ## Getting Started
 
-First, run the development server:
+Follow the steps below to run the application locally.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/ericajv/paggo-ocr-app.git
+cd paggo-ocr-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Install dependencies
 
-## Learn More
+```sh
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Access the application
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+http://localhost:3000
+```
