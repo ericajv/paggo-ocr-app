@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, use, useRef } from "react"
-import { getUploads, type Upload } from "@/lib/api/uploads"
+import { getUploads, generatePDF, type Upload } from "@/lib/api/uploads"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -11,6 +11,7 @@ import Image from "next/image"
 import { useCompletion } from "@ai-sdk/react";
 import { API_BASE_URL } from "@/lib/api/httpclient"
 import { useAuth } from "@/lib/auth-context"
+import { useRouter } from "next/navigation"
 
 export default function UploadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
@@ -21,6 +22,7 @@ export default function UploadDetailPage({ params }: { params: Promise<{ id: str
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const pageEndRef = useRef<HTMLDivElement>(null)
   const { token } = useAuth()
+  const router = useRouter()
 
   const { input, handleInputChange, handleSubmit, completion, isLoading, setInput } = useCompletion({
     api: API_BASE_URL + '/ai-chat',
@@ -42,7 +44,7 @@ export default function UploadDetailPage({ params }: { params: Promise<{ id: str
           setConversations(found.conversations || [])
         }
       } catch (error) {
-        console.error("Failed to fetch upload:", error)
+        alert("Failed to fetch upload: " + error)
       } finally {
         setLoading(false)
       }
@@ -79,12 +81,22 @@ export default function UploadDetailPage({ params }: { params: Promise<{ id: str
   }
 
   const handleGeneratePDF = async () => {
+    alert("A new PDF will be generated.")
+
     setGeneratingPDF(true)
+
     try {
-      // await generatePDF(upload.id, token)
+      if (!input.trim() || !upload) {
+        return
+      }
+
+      await generatePDF(upload.id)
+
       alert("PDF generation started. It will be available shortly.")
+
+      setTimeout(() => window.location.reload(), 2000)
     } catch (error) {
-      console.error("PDF generation failed:", error)
+      alert("PDF generation failed: " + error)
     } finally {
       setGeneratingPDF(false)
     }
@@ -179,10 +191,25 @@ export default function UploadDetailPage({ params }: { params: Promise<{ id: str
             </CardHeader>
             <CardContent className="flex gap-2">
               {upload.outputFileKey ? (
-                <Button onClick={handleDownloadPDF} className="flex-1">
-                  <Download className="h-4 w-4 mr-2" />
-                  Download PDF
-                </Button>
+                <div className="flex gap-2 grow">
+                  <Button
+                    onClick={handleDownloadPDF}
+                    className="flex-1"
+                    disabled={generatingPDF}
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    Download PDF
+                  </Button>
+                  <Button
+                    onClick={handleGeneratePDF}
+                    disabled={generatingPDF}
+                    className="flex-1"
+                    variant="destructive"
+                    >
+                    <FileText className="h-4 w-4 mr-2" />
+                    {generatingPDF ? "Generating..." : "Generate PDF"}
+                  </Button>
+                </div>
               ) : (
                 <Button onClick={handleGeneratePDF} disabled={generatingPDF} className="flex-1">
                   <FileText className="h-4 w-4 mr-2" />

@@ -56,3 +56,18 @@ export async function getUploads(): Promise<UploadsResponse> {
     throw error;
   }
 }
+
+export async function generatePDF(uploadId: string) {
+  try {
+    const { data } = await api.post<UploadsResponse>('/generate-pdf', {
+      uploadId
+    })
+    return data
+  } catch (error) {
+    if (error instanceof AxiosError) {
+      throw new Error(error.response?.data?.message);
+    }
+
+    throw error;
+  }
+}

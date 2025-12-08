@@ -18,7 +18,7 @@ export default function DashboardPage() {
         const { uploads: data } = await getUploads()
         setUploads(data)
       } catch (error) {
-        console.error("Failed to fetch uploads:", error)
+        alert("Failed to fetch uploads:" + error)
       } finally {
         setLoading(false)
       }
