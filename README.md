@@ -6,6 +6,15 @@ A web application designed for uploading images or documents and extracting text
 
 paggo-ocr-app is a Next.js and TypeScript web interface that enables users to upload images or PDF files and extract text automatically. The primary goal is to deliver a clean and accessible OCR experience with minimal setup.
 
+## Project Links
+
+### Deployed Application
+The frontend application is available at: https://paggo-ocr-app.vercel.app/dashboard
+
+
+### OCR API Repository
+The backend service used by this application is available at: https://github.com/ericajv/paggo-ocr-api
+
 ## Features
 
 - Upload of images and PDF files containing text  
